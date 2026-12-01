@@ -12,8 +12,10 @@ const pool = mysql.createPool({
     user: process.env.DB_USER || 'web_user',
     password: process.env.DB_PASSWORD || '',
     database: process.env.DB_NAME || 'pagos_db',
-    allowPublicKeyRetrieval: true
+    allowPublicKeyRetrieval: true,
+    ssl: process.env.DB_HOST ? { rejectUnauthorized: true } : undefined
 });
+
 app.post('/api/pagos', async (req, res) => {
     const {
         customer_name,
