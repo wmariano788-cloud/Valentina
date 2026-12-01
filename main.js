@@ -137,7 +137,7 @@ function validate() {
 }
 // ---- Envío al Backend ----
 async function processPayment(data) {
-    const response = await fetch("http://localhost:3000/api/pagos", {
+    const response = await fetch("/api/pagos", {
         method: "POST",
         headers: {
             "Content-Type": "application/json",

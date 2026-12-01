@@ -166,7 +166,7 @@ function validate(): boolean {
 
 // ---- Envío al Backend ----
 async function processPayment(data: PaymentData): Promise<void> {
-  const response = await fetch("http://localhost:3000/api/pagos", {
+  const response = await fetch("/api/pagos", {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
