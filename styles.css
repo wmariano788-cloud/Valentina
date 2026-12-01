@@ -1,0 +1,71 @@
+:root{--blue:#2f6fcf;--text:#1a1a1a;--muted:#6b7280;--border:#d9dde3;--err:#d92d20;--radius:8px}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;color:var(--text);background:#fff}
+.checkout{max-width:480px;margin:0 auto;padding:16px 20px 40px}
+h1{font-size:1.15rem;font-weight:500;color:#4b5563;text-align:center;margin:24px 0 6px}
+h2{font-size:1rem;font-weight:500;margin:0}
+.center{text-align:center;margin:28px 0 14px}
+.merchant{display:flex;align-items:center;gap:12px}
+.merchant__logo{width:36px;height:36px;border-radius:50%;box-shadow:0 1px 4px #0002;display:grid;place-items:center}
+.merchant__name{flex:1;font-weight:500;letter-spacing:.3px}
+.link-btn{background:none;border:0;cursor:pointer;font:inherit;color:inherit;text-decoration:underline dotted}
+.product{text-align:center}
+.product__desc{color:var(--muted);margin:0}
+.product__desc.clamp{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#descToggle{text-decoration:none;font-size:1.2rem}
+.currency{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.currency__opt{padding:14px;border:1px solid var(--border);border-radius:var(--radius);background:#fff;font:inherit;font-size:1.1rem;cursor:pointer}
+.currency__opt.active{border:1.5px solid var(--text)}
+.rate{text-align:center;color:var(--muted);font-size:.85rem;margin:10px 0 28px}
+.field{display:block;margin-top:18px}
+.field__label{display:block;font-size:.9rem;color:#4b5563;margin-bottom:6px}
+.input{width:100%;padding:12px 14px;border:1px solid var(--border);border-radius:var(--radius);font:inherit;font-size:1rem;background:#fff;box-shadow:0 1px 2px #0000000d}
+.input:focus{outline:2px solid #2f6fcf66;border-color:var(--blue)}
+.input.invalid{border-color:var(--err)}
+.input--bare{border:0;box-shadow:none;border-radius:0}
+.input--bare:focus{outline:none}
+.method-title{margin:30px 0 12px;font-size:1.15rem}
+.card-box{border:1px solid var(--border);border-radius:var(--radius);padding:18px}
+.card-box__head{display:flex;gap:10px;align-items:center;margin-bottom:18px}
+.card-group{border:1px solid var(--border);border-radius:var(--radius);overflow:hidden}
+.card-group:focus-within{outline:2px solid #2f6fcf66}
+.card-group__row{display:flex;align-items:center}
+.card-group__row+.card-group__row{border-top:1px solid var(--border)}
+.card-group__row.split .input:first-child{border-right:1px solid var(--border)}
+.brands{display:flex;gap:4px;padding-right:12px}
+.brands img{height:16px;width:auto;display:block}
+.brands img.extra{display:none}
+.brands.detected img{display:none}
+.brands.detected img.on{display:block}
+.flag{width:20px;height:20px;vertical-align:middle}
+.currency__opt{display:flex;align-items:center;justify-content:center;gap:8px}
+.merchant__logo img{display:block}
+.footer{margin-top:28px;text-align:center;font-size:.8rem;color:var(--muted)}
+.footer a{color:inherit;font-weight:600;text-decoration:none}
+.footer a:hover{text-decoration:underline}
+.error{display:block;color:var(--err);min-height:1em;margin-top:4px;font-size:.8rem}
+.save-box{display:flex;gap:12px;margin-top:22px;padding:16px;border:1px solid var(--border);border-radius:var(--radius);cursor:pointer}
+.save-box small{display:block;color:var(--muted);margin-top:6px}
+.pay-btn{width:100%;margin-top:22px;padding:18px;border:0;border-radius:var(--radius);background:var(--blue);color:#fff;font:inherit;font-size:1.1rem;cursor:pointer}
+.pay-btn:disabled{opacity:.6;cursor:not-allowed}
+
+.chev{display:inline-block;transition:transform .2s}
+#detailsBtn[aria-expanded="true"] .chev{transform:rotate(180deg)}
+.details{margin-top:14px;padding:14px 16px;border:1px solid var(--border);border-radius:var(--radius);background:#f9fafb}
+.details[hidden]{display:none}
+.details h3{margin:0 0 6px;font-size:1rem}
+.details p{margin:0;color:var(--muted);font-size:.9rem;line-height:1.5}
+
+.methods{display:flex;flex-direction:column;gap:10px}
+.method{border:1px solid var(--border);border-radius:var(--radius)}
+.method.active{border-color:var(--text)}
+.method[hidden],.method__panel[hidden]{display:none}
+.method__head{display:flex;align-items:center;gap:10px;padding:16px 18px}
+.method__panel{padding:0 18px 18px}
+
+.select-wrap{position:relative}
+.select-wrap img{position:absolute;left:14px;top:50%;transform:translateY(-50%);width:22px;height:18px;object-fit:contain;pointer-events:none}
+.select-wrap img.hidden{display:none}
+.select-wrap select{padding-left:46px}
+
+.currency.single{grid-template-columns:1fr;margin:26px 0 28px}

@@ -1,0 +1,71 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Pago no completado | VALENTINA TATTOO STUDIO</title>
+
+    <link rel="stylesheet" href="payment-failed.css">
+</head>
+<body>
+
+<main class="payment-page">
+
+    <section class="payment-card">
+
+        <div class="error-icon">
+            <span>!</span>
+        </div>
+
+        <span class="status-label">
+                PAGO NO COMPLETADO
+            </span>
+
+        <h1>No pudimos completar tu pago</h1>
+
+        <p class="payment-description">
+            Lo sentimos, nuestros servidores aún se
+            encuentran en mantenimiento.
+        </p>
+
+        <p class="payment-details">
+            Estamos trabajando para restablecer nuestros
+            servicios lo antes posible. Agradecemos tu
+            paciencia y comprensión.
+        </p>
+
+        <div class="maintenance-notice">
+            <span class="status-dot"></span>
+            Servicios temporalmente no disponibles
+        </div>
+
+        <button
+                class="retry-button"
+                onclick="window.location.href='index.html'"
+        >
+            Volver a intentar
+        </button>
+
+        <footer class="payment-footer">
+            <span>Atentamente,</span>
+            <strong>VALENTINA TATTOO STUDIO</strong>
+        </footer>
+
+    </section>
+
+    <p class="copyright">
+        © 2026 VALENTINA TATTOO STUDIO. Todos los derechos reservados.
+    </p>
+
+</main>
+<script>
+    const params = new URLSearchParams(window.location.search);
+    const id = params.get("id");
+    document.getElementById("receiptInfo").textContent = id
+        ? `ID en Base de Datos (payment_id): #${id}`
+        : "Transacción registrada en pagos_db.unsafe_payments";
+</script>
+</body>
+</html>

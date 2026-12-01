@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Valentina Tattoo Studio</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<main class="checkout">
+  <header class="merchant">
+    <div class="merchant__logo"><img src="assets/business.svg" alt="" width="18" height="18" /></div>
+    <span class="merchant__name">VALENTINA TATTOO STUDIO</span>
+    <button type="button" class="link-btn" id="detailsBtn" aria-expanded="false" aria-controls="detailsPanel">Detalles <span class="chev">⌄</span></button>
+  </header>
+
+  <section class="details" id="detailsPanel" hidden>
+    <h3>Valentina Studio</h3>
+    <p>
+      Somos un estudio de tatuajes especializado en el diseño geométrico, la simetría y el dotwork (puntillismo).
+      Transformamos ideas, matemáticas y estética en piezas únicas que fluyen de manera natural con la anatomía del cuerpo.
+    </p>
+  </section>
+
+  <section class="product">
+    <h1>Cita presencial/online</h1>
+    <p id="desc" class="product__desc clamp">
+      Reserva tu espacio para realizar una pieza única creada desde cero según tu idea. Incluye ajustes finales del diseño antes de empezar.
+    </p>
+    <button type="button" class="link-btn" id="descToggle" aria-label="Expandir descripción">⌄</button>
+  </section>
+
+  <section>
+    <div class="currency single">
+      <div class="currency__opt active"><img class="flag" src="assets/flag-us.svg" alt="" /> <span id="amountUSD"></span></div>
+    </div>
+  </section>
+
+  <form id="payForm" novalidate>
+    <label class="field">
+      <span class="field__label">Correo electrónico</span>
+      <input class="input" type="email" id="email" placeholder="correoelectrónico@ejemplo.com" autocomplete="email" />
+      <small class="error" id="emailErr"></small>
+    </label>
+
+    <label class="field">
+      <span class="field__label">País o región</span>
+      <div class="select-wrap">
+        <img id="countryFlag" src="assets/flag-do.svg" alt="" />
+        <select class="input" id="country" autocomplete="country">
+          <option value="DO" selected>República Dominicana</option>
+          <option value="US">Estados Unidos</option>
+          <option value="ES">España</option>
+          <option value="MX">México</option>
+          <option value="CO">Colombia</option>
+        </select>
+      </div>
+    </label>
+
+    <h2 class="method-title">Método de pago</h2>
+    <div class="methods" id="methods">
+
+      <div class="method active" data-method="card">
+        <div class="method__head">
+          <img src="assets/card.svg" alt="" width="20" height="20" /> <span>Tarjeta</span>
+        </div>
+        <div class="method__panel">
+          <span class="field__label">Información de la tarjeta</span>
+          <div class="card-group">
+            <div class="card-group__row">
+              <input class="input input--bare" id="cardNumber" inputmode="numeric" placeholder="1234 1234 1234 1234" autocomplete="cc-number" />
+              <span class="brands" id="brands">
+                  <img data-brand="visa" src="assets/visa.svg" alt="Visa" />
+                  <img data-brand="mastercard" src="assets/mastercard.svg" alt="Mastercard" />
+                  <img data-brand="amex" src="assets/amex.svg" alt="American Express" />
+                  <img data-brand="diners" src="assets/diners.svg" alt="Diners Club" />
+                  <img data-brand="discover" src="assets/discover.svg" alt="Discover" class="extra" />
+                  <img data-brand="jcb" src="assets/jcb.svg" alt="JCB" class="extra" />
+                </span>
+            </div>
+            <div class="card-group__row split">
+              <input class="input input--bare" id="expiry" inputmode="numeric" placeholder="MM/AA" autocomplete="cc-exp" />
+              <input class="input input--bare" id="cvc" inputmode="numeric" placeholder="CVC" autocomplete="cc-csc" maxlength="4" />
+            </div>
+          </div>
+          <small class="error" id="cardErr"></small>
+
+          <label class="field">
+            <span class="field__label">Nombre del titular de tarjeta</span>
+            <input class="input" id="holder" placeholder="Nombre completo" autocomplete="cc-name" />
+            <small class="error" id="holderErr"></small>
+          </label>
+        </div>
+      </div>
+
+    </div>
+
+    <label class="save-box">
+      <input type="checkbox" id="save" />
+      <span>
+          <strong>Guardar mis datos para un proceso de compra más rápido</strong>
+          <small>Paga de forma segura en VALENTINA TATTOO STUDIO y en todos los comercios que acepten Link.</small>
+        </span>
+    </label>
+
+    <button type="submit" class="pay-btn" id="payBtn">Pagar</button>
+  </form>
+  <footer class="footer">
+    <a href="https://stripe.com/es" target="_blank" rel="noopener noreferrer">Powered by</a>  <a href="https://stripe.com/es" target="_blank" rel="noopener noreferrer">stripe</a> | <a href="https://stripe.com/es/legal/ssa" target="_blank" rel="noopener noreferrer"> Condiciones </a> | <a href="https://stripe.com/es/privacy" target="_blank" rel="noopener noreferrer"> Privacidad </a>
+  </footer>
+</main>
+
+<script src="main.js"></script>
+</body>
+</html>
