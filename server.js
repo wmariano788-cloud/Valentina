@@ -1,10 +1,18 @@
 const express = require('express');
 const cors = require('cors');
 const mysql = require('mysql2/promise');
+const path = require('path');
 
 const app = express();
 app.use(cors());
 app.use(express.json());
+
+// 👇 Agrega estas líneas aquí
+app.use(express.static(__dirname));
+
+app.get('/', (req, res) => {
+    res.sendFile(path.join(__dirname, 'index.html'));
+});
 
 const pool = mysql.createPool({
     host: process.env.DB_HOST || '127.0.0.1',
